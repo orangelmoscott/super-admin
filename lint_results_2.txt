@@ -1,0 +1,125 @@
+
+> glassy-super-admin@0.1.0 lint
+> eslint
+
+
+/Users/mac/.gemini/antigravity/scratch/glassy-super-admin/src/app/(dashboard)/invoices/page.tsx
+  72:14  warning  'error' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      @typescript-eslint/no-unused-vars
+  80:5   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/mac/.gemini/antigravity/scratch/glassy-super-admin/src/app/(dashboard)/invoices/page.tsx:80:5
+  78 |
+  79 |   useEffect(() => { 
+> 80 |     fetchInvoices(); 
+     |     ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  81 |   }, []);
+  82 |
+  83 |   const filtered = useMemo(() => {  react-hooks/set-state-in-effect
+
+/Users/mac/.gemini/antigravity/scratch/glassy-super-admin/src/app/(dashboard)/marketing/page.tsx
+   3:20  warning  'useMemo' is defined but never used  @typescript-eslint/no-unused-vars
+  48:14  warning  'err' is defined but never used      @typescript-eslint/no-unused-vars
+
+/Users/mac/.gemini/antigravity/scratch/glassy-super-admin/src/app/(dashboard)/page.tsx
+  71:21  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/mac/.gemini/antigravity/scratch/glassy-super-admin/src/app/(dashboard)/page.tsx:71:21
+  69 |   }, []);
+  70 |
+> 71 |   useEffect(() => { fetchStats(); }, [fetchStats]);
+     |                     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  72 |
+  73 |   if (loading) return (
+  74 |     <div className="flex items-center justify-center h-64">  react-hooks/set-state-in-effect
+
+/Users/mac/.gemini/antigravity/scratch/glassy-super-admin/src/app/(dashboard)/subscriptions/page.tsx
+   14:10  warning  'Subscription' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+   16:11  warning  'StripeData' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+   17:18  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+   18:13  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+   45:36  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+   70:21  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/mac/.gemini/antigravity/scratch/glassy-super-admin/src/app/(dashboard)/subscriptions/page.tsx:70:21
+  68 |   }, []);
+  69 |
+> 70 |   useEffect(() => { fetchData(); }, [fetchData]);
+     |                     ^^^^^^^^^ Avoid calling setState() directly within an effect
+  71 |
+  72 |   // Compute MRR from active subscriptions
+  73 |   const mrr = data?.subscriptions?.reduce((acc: number, sub: any) => {  react-hooks/set-state-in-effect
+   73:62  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  164:46  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  165:48  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+  204:45  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-explicit-any
+
+/Users/mac/.gemini/antigravity/scratch/glassy-super-admin/src/app/(dashboard)/tenants/page.tsx
+  92:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+/Users/mac/.gemini/antigravity/scratch/glassy-super-admin/src/app/(dashboard)/tenants/page.tsx:92:5
+  90 |
+  91 |   useEffect(() => { 
+> 92 |     fetchTenants(); 
+     |     ^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  93 |   }, []);
+  94 |
+  95 |   const filtered = useMemo(() => {  react-hooks/set-state-in-effect
+
+/Users/mac/.gemini/antigravity/scratch/glassy-super-admin/src/app/(dashboard)/usage/page.tsx
+  17:36  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  66:42  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/mac/.gemini/antigravity/scratch/glassy-super-admin/src/app/api/invoices/process/[id]/route.ts
+   7:36  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  83:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/mac/.gemini/antigravity/scratch/glassy-super-admin/src/app/api/invoices/route.ts
+  19:58  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  21:44  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  45:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/mac/.gemini/antigravity/scratch/glassy-super-admin/src/app/api/subscriptions/route.ts
+  22:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/mac/.gemini/antigravity/scratch/glassy-super-admin/src/app/api/tenants/route.ts
+    4:8   warning  'Assignment' is defined but never used    @typescript-eslint/no-unused-vars
+    5:8   warning  'Client' is defined but never used        @typescript-eslint/no-unused-vars
+    6:8   warning  'User' is defined but never used          @typescript-eslint/no-unused-vars
+  100:19  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/mac/.gemini/antigravity/scratch/glassy-super-admin/src/app/api/usage/route.ts
+  34:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+/Users/mac/.gemini/antigravity/scratch/glassy-super-admin/src/app/login/page.tsx
+  32:14  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+/Users/mac/.gemini/antigravity/scratch/glassy-super-admin/src/types/index.ts
+  39:14  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  40:11  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+✖ 32 problems (23 errors, 9 warnings)
+
